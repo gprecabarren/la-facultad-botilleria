@@ -485,6 +485,7 @@ export default function Home() {
             <h3>Pide online</h3>
             <a href={pedidosYaUrl} target="_blank" rel="noreferrer">PedidosYa</a>
             <a href={uberEatsUrl} target="_blank" rel="noreferrer">Uber Eats</a>
+            <a href="tel:+56989351855" data-contact="phone">Llamar al +56 9 8935 1855</a>
           </div>
           <div className="footer-legacy">
             <span>Antes nos conocías como</span>
@@ -496,6 +497,12 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-bottom">
+          <p>
+            <a href="/privacy.html">Privacidad y cookies</a>
+            <button type="button" className="cookie-settings-link" data-open-cookie-settings>
+              Configurar cookies
+            </button>
+          </p>
           <p>© 2026 Minimarket & Botillería La Facultad · Concepción, Chile</p>
           <p>Venta de alcohol solo para mayores de 18 años. Consume con responsabilidad.</p>
         </div>

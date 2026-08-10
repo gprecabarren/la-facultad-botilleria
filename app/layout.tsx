@@ -34,6 +34,9 @@ export const metadata: Metadata = {
     apple: "/images/favicon.png",
   },
   manifest: "/site.webmanifest",
+  verification: {
+    google: "eYcqZ9RgN6KqYbaOr9Y5uIwlR_RFePVdcVAyWubS8UM",
+  },
   openGraph: {
     type: "website",
     locale: "es_CL",
