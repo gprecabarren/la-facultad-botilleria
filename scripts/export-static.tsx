@@ -52,8 +52,11 @@ const cookieScript = `(function () {
   });
   document.addEventListener('click', function (event) {
     var link = event.target.closest('[data-contact]');
-    if (!link || link.dataset.contact !== 'phone') return;
-    window.lafacultadTrack('click_phone', { contact_method: 'phone', link_url: link.href });
+    if (!link || !link.dataset.contact) return;
+    window.lafacultadTrack('click_' + link.dataset.contact, {
+      contact_method: link.dataset.contact,
+      link_url: link.href
+    });
   });
 }());`;
 
