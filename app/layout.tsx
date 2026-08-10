@@ -2,35 +2,61 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "La Facultad | Botillería y Minimarket 24 horas en Concepción",
+  metadataBase: new URL("https://lafacultadbotilleria.cl"),
+  title: "Botillería 24 horas en Concepción | La Facultad Minimarket",
   description:
-    "La Facultad, antes Bodegón: botillería y minimarket en Concepción. Cervezas, destilados, vinos, snacks y delivery por PedidosYa y Uber Eats.",
+    "La Facultad es botillería y minimarket 24 horas en Concepción. Pide cervezas, vinos, destilados, energéticas, hielo y snacks por PedidosYa o Uber Eats.",
+  alternates: {
+    canonical: "/",
+    languages: { "es-CL": "/" },
+  },
   keywords: [
     "botillería Concepción",
     "minimarket Concepción",
     "botillería 24 horas Concepción",
-    "delivery alcohol Concepción",
-    "La Facultad botillería",
+    "alcohol delivery Concepción",
+    "La Facultad Botillería",
     "Bodegón Concepción",
-    "cervezas Concepción",
   ],
-  robots: { index: true, follow: true },
-  icons: {
-    icon: "/images/la-facultad-logo.png",
-    apple: "/images/la-facultad-logo.png",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+      "max-video-preview": -1,
+    },
   },
+  icons: {
+    icon: "/images/favicon.png",
+    apple: "/images/favicon.png",
+  },
+  manifest: "/site.webmanifest",
   openGraph: {
     type: "website",
     locale: "es_CL",
+    url: "/",
     siteName: "La Facultad Botillería",
-    title: "La Facultad | Botillería y Minimarket en Concepción",
+    title: "La Facultad | Botillería 24 horas en Concepción",
     description:
-      "El buen brindis empieza aquí. Pide cervezas, destilados, vinos y más en Concepción.",
+      "Botillería y minimarket en Concepción. Delivery de cervezas, vinos, destilados, energéticas, hielo y snacks.",
+    images: [
+      {
+        url: "/images/la-facultad-social.png",
+        width: 1256,
+        height: 1256,
+        alt: "Logo oficial de Minimarket y Botillería La Facultad, Concepción",
+      },
+    ],
   },
   twitter: {
-    card: "summary_large_image",
-    title: "La Facultad | Botillería y Minimarket en Concepción",
-    description: "Cervezas, destilados, vinos, snacks y delivery en Concepción.",
+    card: "summary",
+    title: "La Facultad | Botillería 24 horas en Concepción",
+    description:
+      "Botillería, minimarket y delivery en Concepción. Pide por PedidosYa o Uber Eats.",
+    images: ["/images/la-facultad-social.png"],
   },
 };
 
