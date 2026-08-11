@@ -125,7 +125,41 @@ const document = `<!doctype html>
   </body>
 </html>`;
 
-await writeFile(resolve(process.cwd(), "index.html"), document, "utf8");
+const seoDocument = document
+  .replace(
+    /<meta name="description" content="[^"]*" \/>/,
+    '<meta name="description" content="La Facultad, antes Bodegon, es botilleria y minimarket 24 horas en Concepcion. Pide cervezas, vinos, destilados, energeticas, hielo y snacks por delivery." />',
+  )
+  .replace(
+    /<meta name="keywords" content="[^"]*" \/>/,
+    '<meta name="keywords" content="botilleria Concepcion, minimarket Concepcion, botilleria 24 horas Concepcion, alcohol delivery Concepcion, La Facultad Botilleria, antes Bodegon, Bodegon Concepcion, cervezas Concepcion" />',
+  )
+  .replace(
+    /<meta property="og:site_name" content="[^"]*" \/>/,
+    '<meta property="og:site_name" content="La Facultad (antes Bodegon)" />',
+  )
+  .replace(
+    /<meta property="og:title" content="[^"]*" \/>/,
+    '<meta property="og:title" content="La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion" />',
+  )
+  .replace(
+    /<meta property="og:description" content="[^"]*" \/>/,
+    '<meta property="og:description" content="Botilleria y minimarket en Concepcion. La Facultad, antes Bodegon, con delivery de cervezas, vinos, destilados, energeticas, hielo y snacks." />',
+  )
+  .replace(
+    /<meta name="twitter:title" content="[^"]*" \/>/,
+    '<meta name="twitter:title" content="La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion" />',
+  )
+  .replace(
+    /<meta name="twitter:description" content="[^"]*" \/>/,
+    '<meta name="twitter:description" content="Botilleria, minimarket y delivery en Concepcion. La Facultad, antes Bodegon." />',
+  )
+  .replace(
+    /<title>[^<]*<\/title>/,
+    '<title>La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion</title>',
+  );
+
+await writeFile(resolve(process.cwd(), "index.html"), seoDocument, "utf8");
 
 const privacyDocument = `<!doctype html>
 <html lang="es-CL"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="robots" content="index,follow" /><meta name="description" content="PolÃ­tica de privacidad y cookies de La Facultad BotillerÃ­a, ConcepciÃ³n." /><link rel="canonical" href="https://lafacultadbotilleria.cl/privacy.html" /><link rel="icon" type="image/png" href="/images/favicon.png" /><link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@700;800;900&display=swap" rel="stylesheet" /><link rel="stylesheet" href="/app/globals.css" /><title>Privacidad y cookies | La Facultad BotillerÃ­a</title></head><body class="privacy-page"><main class="privacy-content"><a class="privacy-back" href="/">â Volver a La Facultad</a><p class="eyebrow">LA FACULTAD â¢ CONCEPCIÃN</p><h1>PolÃ­tica de privacidad y cookies</h1><p class="privacy-lead">Actualizada el 10 de agosto de 2026. Esta polÃ­tica explica quÃ© datos se usan al navegar en la web de Minimarket &amp; BotillerÃ­a La Facultad.</p><h2>Responsable y contacto</h2><p>Minimarket &amp; BotillerÃ­a La Facultad opera en Freire 1298 y Orompello 616, ConcepciÃ³n, Chile. Para consultas sobre privacidad escrÃ­benos por <a href="https://wa.me/56989351855" target="_blank" rel="noreferrer">WhatsApp</a>.</p><h2>Datos que tratamos</h2><p>La web no crea cuentas ni solicita formularios personales. Si eliges contactarnos por WhatsApp, telÃ©fono o redes sociales, la conversaciÃ³n se gestiona en la plataforma que hayas elegido y bajo sus propios tÃ©rminos.</p><h2>Google Analytics y Tag Manager</h2><p>Con tu autorizaciÃ³n, usamos Google Analytics 4 mediante Google Tag Manager para medir visitas, ciudad aproximada, fuentes de trÃ¡fico, pÃ¡ginas vistas y acciones de contacto. La informaciÃ³n se usa para mejorar el sitio y la atenciÃ³n; no activamos publicidad personalizada ni compartimos datos para esos fines.</p><h2>Cookies y tus preferencias</h2><p>Las cookies de analÃ­tica permanecen desactivadas por defecto. Puedes aceptarlas o rechazarlas en el aviso inicial y cambiar tu elecciÃ³n desde el enlace âConfigurar cookiesâ del pie de pÃ¡gina. Tu preferencia se guarda localmente en el navegador.</p><h2>ConservaciÃ³n y seguridad</h2><p>Conservamos los datos analÃ­ticos el tiempo configurado en Google Analytics y aplicamos medidas razonables para limitar el acceso. No envÃ­es datos sensibles por los canales de contacto.</p><h2>Actualizaciones</h2><p>Podremos actualizar esta polÃ­tica si cambian el sitio o los servicios de mediciÃ³n. Te recomendamos revisarla periÃ³dicamente.</p></main></body></html>`;

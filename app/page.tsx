@@ -9,6 +9,19 @@ const whatsappUrl =
 
 const instagramUrl = "https://instagram.com/lafacultadbotilleria.cl";
 
+const freireMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Freire+1298,+Concepcion";
+
+const orompelloMapsUrl =
+  "https://www.google.com/maps/search/?api=1&query=Orompello+616,+Concepcion";
+
+const fourLokoGreenImage =
+  "https://retailtimes.co.uk/wp-content/uploads/2023/03/Four-Loko-Apple-min.png";
+
+const minsalUrl = "https://www.minsal.cl/";
+const minsalLogoUrl =
+  "https://www.minsal.cl/wp-content/uploads/elementor/thumbs/Color_Minsal-rp6xm7imp76ddyzppcvn6ld6q9qfp3z67f0y0mlsvc.png";
+
 const faqs = [
   {
     question: "¿Dónde hay una botillería 24 horas en Concepción?",
@@ -31,6 +44,12 @@ const faqs = [
       "Estamos en Freire 1298 y Orompello 616, ambas en Concepción. En la sección de sucursales puedes abrir la ubicación de cada local en Google Maps.",
   },
 ];
+
+faqs[0] = {
+  question: "\u00BFD\u00F3nde hay una botiller\u00EDa 24 horas en Concepci\u00F3n?",
+  answer:
+    "Nuestra sucursal de Freire 1298, Concepci\u00F3n, atiende las 24 horas, todos los d\u00EDas. Tambi\u00E9n nos encuentras en Orompello 616, Concepci\u00F3n; consulta su horario directamente por WhatsApp. Antes nos conoc\u00EDas como Bodeg\u00F3n; hoy somos Minimarket & Botiller\u00EDa La Facultad.",
+};
 
 const localBusinessSchema = {
   "@context": "https://schema.org",
@@ -289,6 +308,12 @@ export default function Home() {
               <p><strong>2 locales</strong><span>En Concepción</span></p>
               <p><strong>4,7</strong><span>Calificación en Google</span></p>
             </div>
+            <div className="legacy-note">
+              <div className="legacy-note__logo" aria-hidden="true">
+                <img src="/images/bodegon-logo.png" alt="" loading="lazy" />
+              </div>
+              <p><strong>La misma historia.</strong> Antes nos conocias como Bodegon.</p>
+            </div>
           </div>
 
           <div className="hero__visual">
@@ -301,9 +326,6 @@ export default function Home() {
                 <span className="live-dot" aria-hidden="true" />
                 Freire 1298 · abierto 24 horas
               </div>
-            </div>
-            <div className="hero__seal">
-              <img src="/images/la-facultad-logo.png" alt="Escudo oficial La Facultad" />
             </div>
           </div>
         </section>
@@ -364,7 +386,7 @@ export default function Home() {
         <section className="four-loko" aria-labelledby="four-loko-title">
           <div className="four-loko__image">
             <span className="four-loko__badge">Favorito de la previa</span>
-            <img src="/images/producto-four-loko-blue.png" alt="Four Loko Blue" loading="lazy" />
+            <img src={fourLokoGreenImage} alt="Four Loko Green" loading="lazy" />
           </div>
           <div className="four-loko__copy">
             <p className="eyebrow">Four Loko en Concepción</p>
@@ -463,6 +485,17 @@ export default function Home() {
         </section>
       </main>
 
+      <a
+        className="floating-whatsapp"
+        href={whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        aria-label="Escribir por WhatsApp a La Facultad"
+      >
+        <img src="/images/whatsapp.svg" alt="" aria-hidden="true" />
+        <span>WhatsApp</span>
+      </a>
+
       <footer className="site-footer">
         <div className="footer-top">
           <a href="#inicio" className="footer-brand" aria-label="Volver al inicio">
@@ -495,6 +528,43 @@ export default function Home() {
               loading="lazy"
             />
           </div>
+        </div>
+        <div className="footer-map-grid" aria-label="Ubicaciones de La Facultad en Google Maps">
+          <article className="footer-map-card">
+            <iframe
+              title="Mapa de la sucursal Freire 1298"
+              src="https://www.google.com/maps?q=Freire+1298,+Concepcion,+Chile&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div>
+              <p>Sucursal 01</p>
+              <h3>Freire 1298</h3>
+              <span>Abierto 24 horas</span>
+              <a href={freireMapsUrl} target="_blank" rel="noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+          <article className="footer-map-card">
+            <iframe
+              title="Mapa de la sucursal Orompello 616"
+              src="https://www.google.com/maps?q=Orompello+616,+Concepcion,+Chile&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+            <div>
+              <p>Sucursal 02</p>
+              <h3>Orompello 616</h3>
+              <span>Concepcion, Biobio</span>
+              <a href={orompelloMapsUrl} target="_blank" rel="noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
+            </div>
+          </article>
+        </div>
+        <div className="footer-responsible">
+          <p>Venta de alcohol solo para mayores de 18 anos. Si vas a beber, hazlo con responsabilidad.</p>
+          <a href={minsalUrl} target="_blank" rel="noreferrer" aria-label="Visitar sitio del Ministerio de Salud de Chile">
+            <img src={minsalLogoUrl} alt="Ministerio de Salud de Chile" loading="lazy" />
+            <span>Informacion oficial de salud</span>
+          </a>
         </div>
         <div className="footer-bottom">
           <p>
