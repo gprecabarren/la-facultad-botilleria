@@ -67,7 +67,7 @@ const localBusinessSchema = {
       name: "Minimarket & Botillería La Facultad",
       alternateName: "Bodegón",
       url: "https://lafacultadbotilleria.cl/",
-      logo: "https://lafacultadbotilleria.cl/images/la-facultad-horizontal-trimmed.png",
+      logo: "https://lafacultadbotilleria.cl/images/favicon.png",
       image: "https://lafacultadbotilleria.cl/images/la-facultad-social.png",
       telephone: "+56989351855",
       sameAs: [instagramUrl],
@@ -270,7 +270,7 @@ export default function Home() {
       <header className="site-header">
         <a className="header-brand" href="#inicio" aria-label="La Facultad, inicio">
           <img
-            src="/images/la-facultad-horizontal-trimmed.png"
+            src="/images/la-facultad-horizontal.svg"
             alt="Minimarket y Botillería La Facultad — Del Buen Brindis"
           />
         </a>
@@ -436,7 +436,7 @@ export default function Home() {
 
             <article className="store-card">
               <div className="store-card__placeholder">
-                <img src="/images/la-facultad-horizontal-trimmed.png" alt="" aria-hidden="true" />
+                <img src="/images/la-facultad-horizontal.svg" alt="" aria-hidden="true" />
                 <p>Foto de Orompello próximamente</p>
               </div>
               <div className="store-card__body">
@@ -497,23 +497,6 @@ export default function Home() {
       </a>
 
       <footer className="site-footer">
-        <div className="footer-top">
-          <a href="#inicio" className="footer-brand" aria-label="Volver al inicio">
-            <img
-              src="/images/la-facultad-horizontal-trimmed.png"
-              alt="Minimarket y Botillería La Facultad"
-            />
-          </a>
-          <div className="footer-top__actions">
-            <div className="footer-crest">
-              <img src="/images/la-facultad-logo.png" alt="Escudo oficial de La Facultad" loading="lazy" />
-            </div>
-            <div className="footer-social">
-              <SocialIcon href={instagramUrl} icon="/images/instagram.svg" label="Instagram de La Facultad" />
-              <SocialIcon href={whatsappUrl} icon="/images/whatsapp.svg" label="WhatsApp de La Facultad" />
-            </div>
-          </div>
-        </div>
         <div className="footer-middle">
           <div>
             <h3>Visítanos</h3>
@@ -525,13 +508,19 @@ export default function Home() {
             <a href={uberEatsUrl} target="_blank" rel="noreferrer">Uber Eats</a>
             <a href="tel:+56989351855" data-contact="phone">Llamar al +56 9 8935 1855</a>
           </div>
-          <div className="footer-legacy">
-            <span>Antes nos conocías como</span>
-            <img
-              src="/images/bodegon-logo.png"
-              alt="Bodegón, nombre anterior de La Facultad"
-              loading="lazy"
-            />
+          <div className="footer-identity">
+            <div className="footer-social">
+              <SocialIcon href={instagramUrl} icon="/images/instagram.svg" label="Instagram de La Facultad" />
+              <SocialIcon href={whatsappUrl} icon="/images/whatsapp.svg" label="WhatsApp de La Facultad" />
+            </div>
+            <div className="footer-legacy">
+              <span>Antes nos conocías como</span>
+              <img
+                src="/images/bodegon-logo.png"
+                alt="Bodegón, nombre anterior de La Facultad"
+                loading="lazy"
+              />
+            </div>
           </div>
         </div>
         <div className="footer-map-grid" aria-label="Ubicaciones de La Facultad en Google Maps">
