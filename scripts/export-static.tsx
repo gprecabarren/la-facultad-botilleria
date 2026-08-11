@@ -128,35 +128,35 @@ const document = `<!doctype html>
 const seoDocument = document
   .replace(
     /<meta name="description" content="[^"]*" \/>/,
-    '<meta name="description" content="La Facultad, antes Bodegon, es botilleria y minimarket 24 horas en Concepcion. Pide cervezas, vinos, destilados, energeticas, hielo y snacks por delivery." />',
+    '<meta name="description" content="La Facultad (Bodegon) es botilleria y minimarket 24 horas en Concepcion. Cervezas, vinos, destilados, hielo, snacks y delivery." />',
   )
   .replace(
     /<meta name="keywords" content="[^"]*" \/>/,
-    '<meta name="keywords" content="botilleria Concepcion, minimarket Concepcion, botilleria 24 horas Concepcion, alcohol delivery Concepcion, La Facultad Botilleria, antes Bodegon, Bodegon Concepcion, cervezas Concepcion" />',
+    '<meta name="keywords" content="botilleria 24 horas Concepcion, minimarket Concepcion, alcohol delivery Concepcion, La Facultad Bodegon, cervezas Concepcion, destilados Concepcion" />',
   )
   .replace(
     /<meta property="og:site_name" content="[^"]*" \/>/,
-    '<meta property="og:site_name" content="La Facultad (antes Bodegon)" />',
+    '<meta property="og:site_name" content="La Facultad (Bodegon)" />',
   )
   .replace(
     /<meta property="og:title" content="[^"]*" \/>/,
-    '<meta property="og:title" content="La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion" />',
+    '<meta property="og:title" content="La Facultad (Bodegon) | Botilleria 24 horas en Concepcion" />',
   )
   .replace(
     /<meta property="og:description" content="[^"]*" \/>/,
-    '<meta property="og:description" content="Botilleria y minimarket en Concepcion. La Facultad, antes Bodegon, con delivery de cervezas, vinos, destilados, energeticas, hielo y snacks." />',
+    '<meta property="og:description" content="Botilleria y minimarket 24 horas en Concepcion. Cervezas, vinos, destilados, hielo, snacks y delivery." />',
   )
   .replace(
     /<meta name="twitter:title" content="[^"]*" \/>/,
-    '<meta name="twitter:title" content="La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion" />',
+    '<meta name="twitter:title" content="La Facultad (Bodegon) | Botilleria 24 horas en Concepcion" />',
   )
   .replace(
     /<meta name="twitter:description" content="[^"]*" \/>/,
-    '<meta name="twitter:description" content="Botilleria, minimarket y delivery en Concepcion. La Facultad, antes Bodegon." />',
+    '<meta name="twitter:description" content="Botilleria y minimarket 24 horas en Concepcion. Cervezas, vinos, destilados, hielo, snacks y delivery." />',
   )
   .replace(
     /<title>[^<]*<\/title>/,
-    '<title>La Facultad (antes Bodegon) | Botilleria 24 horas en Concepcion</title>',
+    '<title>La Facultad (Bodegon) | Botilleria 24 horas en Concepcion</title>',
   );
 
 await writeFile(resolve(process.cwd(), "index.html"), seoDocument, "utf8");

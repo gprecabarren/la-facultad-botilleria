@@ -3,9 +3,9 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://lafacultadbotilleria.cl"),
-  title: "Botillería 24 horas en Concepción | La Facultad Minimarket",
+  title: "La Facultad (Bodegón) | Botillería 24 horas en Concepción",
   description:
-    "La Facultad es botillería y minimarket 24 horas en Concepción. Pide cervezas, vinos, destilados, energéticas, hielo y snacks por PedidosYa o Uber Eats.",
+    "La Facultad (Bodegón) es botillería y minimarket 24 horas en Concepción. Pide cervezas, vinos, destilados, energéticas, hielo y snacks por delivery.",
   alternates: {
     canonical: "/",
     languages: { "es-CL": "/" },
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
     "minimarket Concepción",
     "botillería 24 horas Concepción",
     "alcohol delivery Concepción",
-    "La Facultad Botillería",
+    "La Facultad Bodegón",
     "Bodegón Concepción",
   ],
   robots: {
@@ -41,10 +41,10 @@ export const metadata: Metadata = {
     type: "website",
     locale: "es_CL",
     url: "/",
-    siteName: "La Facultad Botillería",
-    title: "La Facultad | Botillería 24 horas en Concepción",
+    siteName: "La Facultad (Bodegón)",
+    title: "La Facultad (Bodegón) | Botillería 24 horas en Concepción",
     description:
-      "Botillería y minimarket en Concepción. Delivery de cervezas, vinos, destilados, energéticas, hielo y snacks.",
+      "Botillería y minimarket 24 horas en Concepción. Cervezas, vinos, destilados, energéticas, hielo, snacks y delivery.",
     images: [
       {
         url: "/images/la-facultad-social.png",
@@ -56,9 +56,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "La Facultad | Botillería 24 horas en Concepción",
+    title: "La Facultad (Bodegón) | Botillería 24 horas en Concepción",
     description:
-      "Botillería, minimarket y delivery en Concepción. Pide por PedidosYa o Uber Eats.",
+      "Botillería y minimarket 24 horas en Concepción. Cervezas, vinos, destilados, hielo, snacks y delivery.",
     images: ["/images/la-facultad-social.png"],
   },
 };

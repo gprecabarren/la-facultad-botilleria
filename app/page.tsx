@@ -26,7 +26,7 @@ const faqs = [
   {
     question: "¿Dónde hay una botillería 24 horas en Concepción?",
     answer:
-      "Nuestra sucursal de Freire 1298, Concepción, atiende las 24 horas, todos los días. Antes nos conocías como Bodegón; hoy somos Minimarket & Botillería La Facultad.",
+      "Nuestra sucursal de Freire 1298, Concepción, atiende las 24 horas, todos los días. También nos encuentras en Orompello 616, Concepción; consulta su horario directamente por WhatsApp. La Facultad también es reconocida como Bodegón.",
   },
   {
     question: "¿Cómo pedir alcohol a domicilio en Concepción?",
@@ -45,12 +45,6 @@ const faqs = [
   },
 ];
 
-faqs[0] = {
-  question: "\u00BFD\u00F3nde hay una botiller\u00EDa 24 horas en Concepci\u00F3n?",
-  answer:
-    "Nuestra sucursal de Freire 1298, Concepci\u00F3n, atiende las 24 horas, todos los d\u00EDas. Tambi\u00E9n nos encuentras en Orompello 616, Concepci\u00F3n; consulta su horario directamente por WhatsApp. Antes nos conoc\u00EDas como Bodeg\u00F3n; hoy somos Minimarket & Botiller\u00EDa La Facultad.",
-};
-
 const localBusinessSchema = {
   "@context": "https://schema.org",
   "@graph": [
@@ -59,6 +53,18 @@ const localBusinessSchema = {
       "@id": "https://lafacultadbotilleria.cl/#website",
       url: "https://lafacultadbotilleria.cl/",
       name: "La Facultad Botillería",
+      alternateName: "La Facultad (Bodegón)",
+      inLanguage: "es-CL",
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://lafacultadbotilleria.cl/#webpage",
+      url: "https://lafacultadbotilleria.cl/",
+      name: "La Facultad (Bodegón) | Botillería 24 horas en Concepción",
+      description:
+        "Botillería y minimarket 24 horas en Concepción con cervezas, vinos, destilados, hielo, snacks y delivery.",
+      isPartOf: { "@id": "https://lafacultadbotilleria.cl/#website" },
+      about: { "@id": "https://lafacultadbotilleria.cl/#organization" },
       inLanguage: "es-CL",
     },
     {
@@ -309,10 +315,7 @@ export default function Home() {
               <p><strong>4,7</strong><span>Calificación en Google</span></p>
             </div>
             <div className="legacy-note">
-              <div className="legacy-note__logo" aria-hidden="true">
-                <img src="/images/bodegon-logo.png" alt="" loading="lazy" />
-              </div>
-              <p><strong>La misma historia.</strong> Antes nos conocias como Bodegon.</p>
+              <p><strong>La misma historia.</strong> La Facultad también se reconoce como Bodegón.</p>
             </div>
           </div>
 
@@ -320,7 +323,7 @@ export default function Home() {
             <div className="hero__photo">
               <img
                 src="/images/sucursal-freire.webp"
-                alt="Fachada de Minimarket y Botillería La Facultad, antes Bodegón, en Freire 1298"
+                alt="Fachada de Minimarket y Botillería La Facultad (Bodegón), en Freire 1298"
               />
               <div className="hero__photo-label">
                 <span className="live-dot" aria-hidden="true" />
@@ -514,10 +517,10 @@ export default function Home() {
               <SocialIcon href={whatsappUrl} icon="/images/whatsapp.svg" label="WhatsApp de La Facultad" />
             </div>
             <div className="footer-legacy">
-              <span>Antes nos conocías como</span>
+              <span>También conocidos como</span>
               <img
                 src="/images/bodegon-logo.png"
-                alt="Bodegón, nombre anterior de La Facultad"
+                alt="Logo de Bodegón, identidad histórica de La Facultad"
                 loading="lazy"
               />
             </div>
