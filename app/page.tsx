@@ -504,9 +504,14 @@ export default function Home() {
               alt="Minimarket y Botillería La Facultad"
             />
           </a>
-          <div className="footer-social">
-            <SocialIcon href={instagramUrl} icon="/images/instagram.svg" label="Instagram de La Facultad" />
-            <SocialIcon href={whatsappUrl} icon="/images/whatsapp.svg" label="WhatsApp de La Facultad" />
+          <div className="footer-top__actions">
+            <div className="footer-crest">
+              <img src="/images/la-facultad-logo.png" alt="Escudo oficial de La Facultad" loading="lazy" />
+            </div>
+            <div className="footer-social">
+              <SocialIcon href={instagramUrl} icon="/images/instagram.svg" label="Instagram de La Facultad" />
+              <SocialIcon href={whatsappUrl} icon="/images/whatsapp.svg" label="WhatsApp de La Facultad" />
+            </div>
           </div>
         </div>
         <div className="footer-middle">
