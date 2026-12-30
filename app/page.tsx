@@ -496,7 +496,7 @@ export default function Home() {
             <div>
               <h2 id="stores-title">Sucursales en Concepción</h2>
             </div>
-            <p>Visítanos en Freire 1298 u Orompello 616. Elige tu sucursal para abrir la ruta en Google Maps.</p>
+            <p>Visítanos en Freire 1298 u Orompello 616.</p>
           </div>
 
           <div className="store-grid">
