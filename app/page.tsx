@@ -7,7 +7,7 @@ const uberEatsUrl =
 const whatsappUrl =
   "https://wa.me/56989351855?text=Hola%20La%20Facultad%2C%20quiero%20consultar%20por%20un%20pedido.";
 
-const instagramUrl = "https://instagram.com/lafacultadbotilleria.cl";
+const instagramUrl = "https://www.instagram.com/lafacultadccp/";
 
 const siteUrl = "https://lafacultadbotilleria.cl";
 const stores = [
