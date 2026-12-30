@@ -9,11 +9,40 @@ const whatsappUrl =
 
 const instagramUrl = "https://instagram.com/lafacultadbotilleria.cl";
 
-const freireMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Freire+1298,+Concepcion";
+const siteUrl = "https://lafacultadbotilleria.cl";
+const stores = [
+  {
+    id: "freire",
+    address: "Freire 1298",
+    hours: "Abierto 24 horas",
+    image: "/images/sucursal-freire-1088.webp",
+    imageSmall: "/images/sucursal-freire-680.webp",
+    width: 1088,
+    height: 816,
+    smallWidth: 680,
+  },
+  {
+    id: "orompello",
+    address: "Orompello 616",
+    hours: "Consulta el horario por WhatsApp",
+    image: "/images/sucursal-orompello.webp",
+    imageSmall: "/images/sucursal-orompello-672.webp",
+    width: 1344,
+    height: 756,
+    smallWidth: 672,
+  },
+] as const;
 
-const orompelloMapsUrl =
-  "https://www.google.com/maps/search/?api=1&query=Orompello+616,+Concepcion";
+type Store = (typeof stores)[number];
+const [freire, orompello] = stores;
+
+function mapQuery(store: Store) {
+  return encodeURIComponent(`${store.address}, Concepción, Chile`);
+}
+
+function mapsUrl(store: Store) {
+  return `https://www.google.com/maps/search/?api=1&query=${mapQuery(store)}`;
+}
 
 const fourLokoGreenImage =
   "https://retailtimes.co.uk/wp-content/uploads/2023/03/Four-Loko-Apple-min.png";
@@ -39,9 +68,10 @@ const faqs = [
       "Encontrarás cervezas, vinos, piscos, whisky, vodka, ron, tequila, espumantes, bebidas energéticas, mixers, hielo, snacks y productos de minimarket.",
   },
   {
-    question: "¿Cuáles son las sucursales de La Facultad en Concepción?",
+    question: "¿Dónde quedan las sucursales de La Facultad?",
     answer:
-      "Estamos en Freire 1298 y Orompello 616, ambas en Concepción. En la sección de sucursales puedes abrir la ubicación de cada local en Google Maps.",
+      "Ambas sucursales están en Concepción, en Freire 1298 y Orompello 616. Puedes reconocer los locales por sus fachadas y abrir la ruta en Google Maps.",
+    link: { href: "#sucursales", label: "Ver fotos y ubicaciones" },
   },
 ];
 
@@ -62,7 +92,7 @@ const localBusinessSchema = {
       url: "https://lafacultadbotilleria.cl/",
       name: "La Facultad (Bodegón) | Botillería 24 horas en Concepción",
       description:
-        "Botillería y minimarket 24 horas en Concepción con cervezas, vinos, destilados, hielo, snacks y delivery.",
+        "Botillería y minimarket en Concepción. Freire 1298 abre 24 horas. También en Orompello 616, con delivery en PedidosYa y Uber Eats.",
       isPartOf: { "@id": "https://lafacultadbotilleria.cl/#website" },
       about: { "@id": "https://lafacultadbotilleria.cl/#organization" },
       inLanguage: "es-CL",
@@ -83,8 +113,9 @@ const localBusinessSchema = {
       "@id": "https://lafacultadbotilleria.cl/#freire",
       name: "La Facultad Botillería — Freire",
       alternateName: "Bodegón Freire",
-      url: "https://lafacultadbotilleria.cl/#sucursales",
-      image: "https://lafacultadbotilleria.cl/images/sucursal-freire.webp",
+      url: `${siteUrl}#${freire.id}`,
+      image: `${siteUrl}${freire.image}`,
+      hasMap: mapsUrl(freire),
       parentOrganization: {
         "@id": "https://lafacultadbotilleria.cl/#organization",
       },
@@ -94,7 +125,7 @@ const localBusinessSchema = {
       paymentAccepted: "Efectivo, tarjetas y plataformas de delivery",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Freire 1298",
+        streetAddress: freire.address,
         addressLocality: "Concepción",
         addressRegion: "Biobío",
         postalCode: "4030621",
@@ -128,7 +159,9 @@ const localBusinessSchema = {
       "@id": "https://lafacultadbotilleria.cl/#orompello",
       name: "La Facultad Botillería — Orompello",
       alternateName: "Bodegón Orompello",
-      url: "https://lafacultadbotilleria.cl/#sucursales",
+      url: `${siteUrl}#${orompello.id}`,
+      image: `${siteUrl}${orompello.image}`,
+      hasMap: mapsUrl(orompello),
       parentOrganization: {
         "@id": "https://lafacultadbotilleria.cl/#organization",
       },
@@ -136,7 +169,7 @@ const localBusinessSchema = {
       priceRange: "$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Orompello 616",
+        streetAddress: orompello.address,
         addressLocality: "Concepción",
         addressRegion: "Biobío",
         addressCountry: "CL",
@@ -195,12 +228,80 @@ const products = [
 ];
 
 const categories = [
-  ["01", "Cervezas", "Nacionales, artesanales e importadas."],
-  ["02", "Destilados", "Pisco, whisky, ron, vodka y tequila."],
-  ["03", "Vinos", "Tintos, blancos y espumantes."],
-  ["04", "Mixers", "Energéticas, bebidas, hielo y más."],
-  ["05", "Minimarket", "Snacks y esenciales para todos los días."],
+  ["Cervezas", "Nacionales, artesanales e importadas."],
+  ["Destilados", "Pisco, whisky, ron, vodka y tequila."],
+  ["Vinos", "Tintos, blancos y espumantes."],
+  ["Mixers", "Energéticas, bebidas, hielo y más."],
+  ["Minimarket", "Snacks y esenciales para todos los días."],
 ];
+
+function StorePhoto({ store, featured = false, thumbnail = false }: {
+  store: Store;
+  featured?: boolean;
+  thumbnail?: boolean;
+}) {
+  return (
+    <img
+      src={thumbnail ? store.imageSmall : store.image}
+      srcSet={thumbnail ? undefined : `${store.imageSmall} ${store.smallWidth}w, ${store.image} ${store.width}w`}
+      sizes={thumbnail ? undefined : "(max-width: 760px) calc(100vw - 32px), (max-width: 1220px) 48vw, 582px"}
+      alt={thumbnail ? "" : `Fachada de La Facultad Botillería en ${store.address}, Concepción`}
+      width={store.width}
+      height={store.height}
+      loading={featured ? "eager" : "lazy"}
+      fetchPriority={featured ? "high" : undefined}
+      decoding="async"
+    />
+  );
+}
+
+function StoreCard({ store }: { store: Store }) {
+  return (
+    <article className={`store-card store-card--${store.id}`} id={store.id}>
+      <div className="store-card__image">
+        <StorePhoto store={store} />
+      </div>
+      <div className="store-card__body">
+        <div>
+          <h3>{store.address}</h3>
+          <address>Concepción, Región del Biobío</address>
+          {store.id === "freire" ? (
+            <p className="store-card__hours">{store.hours}</p>
+          ) : (
+            <a className="store-card__hours" href={whatsappUrl} target="_blank" rel="noreferrer">{store.hours}</a>
+          )}
+        </div>
+        <a className="store-card__directions" href={mapsUrl(store)} target="_blank" rel="noreferrer" aria-label={`Cómo llegar a ${store.address} en Google Maps`}>
+          Cómo llegar
+        </a>
+      </div>
+    </article>
+  );
+}
+
+function FooterLocation({ store }: { store: Store }) {
+  return (
+    <article className="footer-map-card">
+      <a className="footer-map-card__photo" href={`#${store.id}`} aria-label={`Ver la sucursal de ${store.address}`}>
+        <StorePhoto store={store} thumbnail />
+      </a>
+      <div className="footer-map-card__info">
+        <h3>{store.address}</h3>
+        <span>{store.hours}</span>
+        <a href={mapsUrl(store)} target="_blank" rel="noreferrer">Abrir en Google Maps</a>
+      </div>
+      <details className="footer-map-card__map">
+        <summary>Ver mapa de {store.address}</summary>
+        <iframe
+          title={`Mapa de la sucursal ${store.address}`}
+          src={`https://www.google.com/maps?q=${mapQuery(store)}&output=embed`}
+          loading="lazy"
+          referrerPolicy="strict-origin-when-cross-origin"
+        />
+      </details>
+    </article>
+  );
+}
 
 function SocialIcon({
   href,
@@ -235,9 +336,8 @@ function DeliveryButtons() {
         rel="noreferrer"
         aria-label="Pedir en La Facultad por PedidosYa"
       >
-        <span className="delivery-card__eyebrow">Delivery disponible</span>
         <img src="/images/pedidosya-logo.png" alt="PedidosYa" />
-        <strong>Pedir ahora <span aria-hidden="true">↗</span></strong>
+        <strong>Pedir por PedidosYa</strong>
       </a>
       <a
         className="delivery-card delivery-card--uber"
@@ -246,9 +346,8 @@ function DeliveryButtons() {
         rel="noreferrer"
         aria-label="Pedir en La Facultad por Uber Eats"
       >
-        <span className="delivery-card__eyebrow">Delivery disponible</span>
         <img src="/images/uber-eats-logo-trimmed.png" alt="Uber Eats" />
-        <strong>Pedir ahora <span aria-hidden="true">↗</span></strong>
+        <strong>Pedir por Uber Eats</strong>
       </a>
       <button
         className="delivery-card delivery-card--rappi"
@@ -256,9 +355,8 @@ function DeliveryButtons() {
         disabled
         aria-label="Rappi estará disponible próximamente"
       >
-        <span className="delivery-card__eyebrow">Próximamente</span>
         <img src="/images/rappi-logo-trimmed.png" alt="Rappi" />
-        <strong>Muy pronto</strong>
+        <strong>Próximamente en Rappi</strong>
       </button>
     </div>
   );
@@ -284,7 +382,7 @@ export default function Home() {
           <a href="#delivery">Pedir online</a>
           <a href="#productos">Productos</a>
           <a href="#sucursales">Sucursales</a>
-          <a href="#preguntas">Preguntas</a>
+          <a href="#preguntas" aria-label="Preguntas frecuentes">Preguntas</a>
         </nav>
         <div className="header-social" aria-label="Redes y contacto">
           <SocialIcon href={instagramUrl} icon="/images/instagram.svg" label="Instagram de La Facultad" />
@@ -296,14 +394,14 @@ export default function Home() {
         <section className="hero" id="inicio" aria-labelledby="hero-title">
           <div className="hero__content">
             <p className="eyebrow">Minimarket & Botillería · Concepción</p>
-            <h1 id="hero-title">Botillería 24 horas y delivery en Concepción</h1>
+            <h1 id="hero-title">Botillería y minimarket en Concepción</h1>
             <p className="hero__lead">
-              Cervezas frías, vinos, destilados, energéticas, hielo, snacks y
-              minimarket. Pide online o visítanos en Freire y Orompello.
+              Cervezas, vinos, destilados, energéticas, hielo y snacks. Pide por
+              delivery o visítanos en Orompello 616 y en Freire 1298, nuestro local abierto 24 horas.
             </p>
             <div className="hero__actions">
               <a className="button button--light" href="#delivery">
-                Elegir app de delivery <span aria-hidden="true">↓</span>
+                Elegir app de delivery
               </a>
               <a className="button button--outline" href="#sucursales">
                 Ver sucursales
@@ -321,10 +419,7 @@ export default function Home() {
 
           <div className="hero__visual">
             <div className="hero__photo">
-              <img
-                src="/images/sucursal-freire.webp"
-                alt="Fachada de Minimarket y Botillería La Facultad (Bodegón), en Freire 1298"
-              />
+              <StorePhoto store={freire} featured />
               <div className="hero__photo-label">
                 <span className="live-dot" aria-hidden="true" />
                 Freire 1298 · abierto 24 horas
@@ -336,12 +431,10 @@ export default function Home() {
         <section className="delivery-section" id="delivery" aria-labelledby="delivery-title">
           <div className="section-intro section-intro--delivery">
             <div>
-              <p className="eyebrow">Lo más importante: tu pedido</p>
-              <h2 id="delivery-title">Pide La Facultad en tu app favorita</h2>
+              <h2 id="delivery-title">Delivery de botillería en Concepción</h2>
             </div>
             <p>
-              Acceso directo al catálogo disponible de nuestra botillería y
-              minimarket en Concepción.
+              Consulta el catálogo, el stock y la cobertura en PedidosYa o Uber Eats.
             </p>
           </div>
           <DeliveryButtons />
@@ -350,16 +443,15 @@ export default function Home() {
         <section className="products-section" id="productos" aria-labelledby="products-title">
           <div className="section-intro">
             <div>
-              <p className="eyebrow">Favoritos de la botillería</p>
-              <h2 id="products-title">Algo para cada brindis</h2>
+              <h2 id="products-title">Cervezas, destilados y minimarket</h2>
             </div>
             <p>
-              Explora algunas categorías habituales. El stock, formatos y sabores
-              disponibles se consultan directamente en nuestras apps de delivery.
+              Revisa algunos productos que vendemos. Los formatos y sabores
+              disponibles se confirman en las apps de delivery.
             </p>
           </div>
 
-          <div className="product-rail" aria-label="Productos destacados de La Facultad">
+          <div className="product-rail" tabIndex={0} role="region" aria-label="Productos destacados de La Facultad">
             {products.map((product) => (
               <article className={`product-card ${product.className}`} key={product.name}>
                 <div className="product-card__image">
@@ -367,20 +459,17 @@ export default function Home() {
                 </div>
                 <p>{product.type}</p>
                 <h3>{product.name}</h3>
-                <a href="#delivery">Buscar en delivery <span aria-hidden="true">→</span></a>
+                <a href="#delivery" aria-label={`Buscar ${product.name} en delivery`}>Buscar en delivery</a>
               </article>
             ))}
           </div>
-          <p className="swipe-hint">Desliza para ver más productos <span aria-hidden="true">→</span></p>
+          <p className="swipe-hint">Desliza para ver más productos</p>
 
           <div className="category-list" aria-label="Categorías de productos">
-            {categories.map(([number, title, text]) => (
-              <article key={number}>
-                <span>{number}</span>
-                <div>
-                  <h3>{title}</h3>
-                  <p>{text}</p>
-                </div>
+            {categories.map(([title, description]) => (
+              <article key={title}>
+                <h3>{title}</h3>
+                <p>{description}</p>
               </article>
             ))}
           </div>
@@ -389,17 +478,16 @@ export default function Home() {
         <section className="four-loko" aria-labelledby="four-loko-title">
           <div className="four-loko__image">
             <span className="four-loko__badge">Favorito de la previa</span>
-            <img src={fourLokoGreenImage} alt="Four Loko Green" loading="lazy" />
+            <img src={fourLokoGreenImage} alt="Lata verde de Four Loko sabor manzana" loading="lazy" />
           </div>
           <div className="four-loko__copy">
-            <p className="eyebrow">Four Loko en Concepción</p>
-            <h2 id="four-loko-title">La previa se encuentra en La Facultad</h2>
+            <h2 id="four-loko-title">Four Loko en Concepción</h2>
             <p>
               Consulta sabores y disponibilidad en nuestras plataformas de delivery.
               Venta exclusiva para mayores de 18 años.
             </p>
             <a className="button button--light" href="#delivery">
-              Buscar Four Loko <span aria-hidden="true">→</span>
+              Buscar Four Loko
             </a>
           </div>
         </section>
@@ -407,54 +495,13 @@ export default function Home() {
         <section className="stores-section" id="sucursales" aria-labelledby="stores-title">
           <div className="section-intro">
             <div>
-              <p className="eyebrow">Botillería en Concepción</p>
-              <h2 id="stores-title">Dos sucursales, una misma Facultad</h2>
+              <h2 id="stores-title">Sucursales en Concepción</h2>
             </div>
-            <p>Encuentra tu local más cercano y abre la ruta directamente en Google Maps.</p>
+            <p>Visítanos en Freire 1298 u Orompello 616. Elige tu sucursal para abrir la ruta en Google Maps.</p>
           </div>
 
           <div className="store-grid">
-            <article className="store-card">
-              <div className="store-card__image">
-                <img
-                  src="/images/sucursal-freire.webp"
-                  alt="Sucursal La Facultad Botillería en Freire 1298, Concepción"
-                  loading="lazy"
-                />
-                <span>Abierto 24 horas</span>
-              </div>
-              <div className="store-card__body">
-                <p>Sucursal 01</p>
-                <h3>Freire 1298</h3>
-                <address>Concepción, Región del Biobío</address>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Freire+1298,+Concepci%C3%B3n"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Cómo llegar <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
-
-            <article className="store-card">
-              <div className="store-card__placeholder">
-                <img src="/images/la-facultad-horizontal.svg" alt="" aria-hidden="true" />
-                <p>Foto de Orompello próximamente</p>
-              </div>
-              <div className="store-card__body">
-                <p>Sucursal 02</p>
-                <h3>Orompello 616</h3>
-                <address>Concepción, Región del Biobío</address>
-                <a
-                  href="https://www.google.com/maps/search/?api=1&query=Orompello+616,+Concepci%C3%B3n"
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  Cómo llegar <span aria-hidden="true">↗</span>
-                </a>
-              </div>
-            </article>
+            {stores.map((store) => <StoreCard key={store.id} store={store} />)}
           </div>
         </section>
 
@@ -481,7 +528,7 @@ export default function Home() {
                 <summary>
                   <span>{faq.question}</span><b aria-hidden="true">+</b>
                 </summary>
-                <p>{faq.answer}</p>
+                <p>{faq.answer} {faq.link && <a href={faq.link.href}>{faq.link.label}</a>}</p>
               </details>
             ))}
           </div>
@@ -502,11 +549,11 @@ export default function Home() {
       <footer className="site-footer">
         <div className="footer-middle">
           <div>
-            <h3>Visítanos</h3>
-            <a href="#sucursales">Freire 1298 · Orompello 616</a>
+            <h2>Visítanos</h2>
+            {stores.map((store) => <a key={store.id} href={`#${store.id}`}>{store.address}</a>)}
           </div>
           <div>
-            <h3>Pide online</h3>
+            <h2>Pide online</h2>
             <a href={pedidosYaUrl} target="_blank" rel="noreferrer">PedidosYa</a>
             <a href={uberEatsUrl} target="_blank" rel="noreferrer">Uber Eats</a>
             <a href="tel:+56989351855" data-contact="phone">Llamar al +56 9 8935 1855</a>
@@ -519,7 +566,7 @@ export default function Home() {
             <div className="footer-legacy">
               <span>También conocidos como</span>
               <img
-                src="/images/bodegon-logo.png"
+                src="/images/bodegon-logo-web.webp"
                 alt="Logo de Bodegón, identidad histórica de La Facultad"
                 loading="lazy"
               />
@@ -527,40 +574,13 @@ export default function Home() {
           </div>
         </div>
         <div className="footer-map-grid" aria-label="Ubicaciones de La Facultad en Google Maps">
-          <article className="footer-map-card">
-            <iframe
-              title="Mapa de la sucursal Freire 1298"
-              src="https://www.google.com/maps?q=Freire+1298,+Concepcion,+Chile&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <div>
-              <p>Sucursal 01</p>
-              <h3>Freire 1298</h3>
-              <span>Abierto 24 horas</span>
-              <a href={freireMapsUrl} target="_blank" rel="noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
-          <article className="footer-map-card">
-            <iframe
-              title="Mapa de la sucursal Orompello 616"
-              src="https://www.google.com/maps?q=Orompello+616,+Concepcion,+Chile&output=embed"
-              loading="lazy"
-              referrerPolicy="no-referrer-when-downgrade"
-            />
-            <div>
-              <p>Sucursal 02</p>
-              <h3>Orompello 616</h3>
-              <span>Concepcion, Biobio</span>
-              <a href={orompelloMapsUrl} target="_blank" rel="noreferrer">Abrir en Google Maps <span aria-hidden="true">↗</span></a>
-            </div>
-          </article>
+          {stores.map((store) => <FooterLocation key={store.id} store={store} />)}
         </div>
         <div className="footer-responsible">
-          <p>Venta de alcohol solo para mayores de 18 anos. Si vas a beber, hazlo con responsabilidad.</p>
+          <p>Venta de alcohol solo para mayores de 18 años. Si vas a beber, hazlo con responsabilidad.</p>
           <a href={minsalUrl} target="_blank" rel="noreferrer" aria-label="Visitar sitio del Ministerio de Salud de Chile">
             <img src={minsalLogoUrl} alt="Ministerio de Salud de Chile" loading="lazy" />
-            <span>Informacion oficial de salud</span>
+            <span>Información oficial de salud</span>
           </a>
         </div>
         <div className="footer-bottom">
@@ -570,8 +590,7 @@ export default function Home() {
               Configurar cookies
             </button>
           </p>
-          <p>© 2026 Minimarket & Botillería La Facultad · Concepción, Chile</p>
-          <p>Venta de alcohol solo para mayores de 18 años. Consume con responsabilidad.</p>
+          <p>© {new Date().getFullYear()} Minimarket & Botillería La Facultad · Concepción, Chile</p>
         </div>
       </footer>
     </>
