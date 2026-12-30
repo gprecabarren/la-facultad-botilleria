@@ -24,7 +24,11 @@ const stores = [
   {
     id: "orompello",
     address: "Orompello 616",
-    hours: "Consulta el horario por WhatsApp",
+    opens: "08:00",
+    closes: "00:00",
+    get hours() {
+      return `Todos los días de ${this.opens} a ${this.closes}`;
+    },
     image: "/images/sucursal-orompello.webp",
     imageSmall: "/images/sucursal-orompello-672.webp",
     width: 1344,
@@ -35,6 +39,7 @@ const stores = [
 
 type Store = (typeof stores)[number];
 const [freire, orompello] = stores;
+const everyDay = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 function mapQuery(store: Store) {
   return encodeURIComponent(`${store.address}, Concepción, Chile`);
@@ -55,7 +60,7 @@ const faqs = [
   {
     question: "¿Dónde hay una botillería 24 horas en Concepción?",
     answer:
-      "Nuestra sucursal de Freire 1298, Concepción, atiende las 24 horas, todos los días. También nos encuentras en Orompello 616, Concepción; consulta su horario directamente por WhatsApp. La Facultad también es reconocida como Bodegón.",
+      `Nuestra sucursal de ${freire.address}, Concepción, atiende las 24 horas, todos los días. ${orompello.address} abre ${orompello.hours.toLowerCase()}. La Facultad también es reconocida como Bodegón.`,
   },
   {
     question: "¿Cómo pedir alcohol a domicilio en Concepción?",
@@ -137,15 +142,7 @@ const localBusinessSchema = {
       },
       openingHoursSpecification: {
         "@type": "OpeningHoursSpecification",
-        dayOfWeek: [
-          "Monday",
-          "Tuesday",
-          "Wednesday",
-          "Thursday",
-          "Friday",
-          "Saturday",
-          "Sunday",
-        ],
+        dayOfWeek: everyDay,
         opens: "00:00",
         closes: "23:59",
       },
@@ -173,6 +170,12 @@ const localBusinessSchema = {
         addressLocality: "Concepción",
         addressRegion: "Biobío",
         addressCountry: "CL",
+      },
+      openingHoursSpecification: {
+        "@type": "OpeningHoursSpecification",
+        dayOfWeek: everyDay,
+        opens: orompello.opens,
+        closes: orompello.closes,
       },
       areaServed: {
         "@type": "City",
@@ -265,11 +268,7 @@ function StoreCard({ store }: { store: Store }) {
         <div>
           <h3>{store.address}</h3>
           <address>Concepción, Región del Biobío</address>
-          {store.id === "freire" ? (
-            <p className="store-card__hours">{store.hours}</p>
-          ) : (
-            <a className="store-card__hours" href={whatsappUrl} target="_blank" rel="noreferrer">{store.hours}</a>
-          )}
+          <p className="store-card__hours">{store.hours}</p>
         </div>
         <a className="store-card__directions" href={mapsUrl(store)} target="_blank" rel="noreferrer" aria-label={`Cómo llegar a ${store.address} en Google Maps`}>
           Cómo llegar
@@ -294,7 +293,7 @@ function FooterLocation({ store }: { store: Store }) {
         <summary>Ver mapa de {store.address}</summary>
         <iframe
           title={`Mapa de la sucursal ${store.address}`}
-          src={`https://www.google.com/maps?q=${mapQuery(store)}&output=embed`}
+          data-map-src={`https://www.google.com/maps?q=${mapQuery(store)}&output=embed`}
           loading="lazy"
           referrerPolicy="strict-origin-when-cross-origin"
         />

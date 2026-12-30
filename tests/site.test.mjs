@@ -22,7 +22,13 @@ test("the homepage links to both branch photos and their structured data", async
     assert.ok(home.includes(`class="footer-map-card__photo" href="#${id}"`));
     assert.ok((await stat(new URL(imagePath.slice(1), output))).size > 0);
   }
-  assert.equal(business.filter((entry) => entry.openingHoursSpecification).length, 1);
+  const schedule = business.find((entry) => entry["@id"].endsWith("#orompello")).openingHoursSpecification;
+  assert.deepEqual(schedule.dayOfWeek, ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]);
+  assert.equal(schedule.opens, "08:00");
+  assert.equal(schedule.closes, "00:00");
+  assert.equal([...home.matchAll(/Todos los días de 08:00 a 00:00/g)].length, 2);
+  assert.match(home, /Orompello 616 abre todos los días de 08:00 a 00:00/);
+  assert.doesNotMatch(home, /consulta (el|su) horario/i);
   assert.doesNotMatch(home, /Foto de Orompello próximamente/);
 });
 
@@ -41,4 +47,13 @@ test("the export preserves public navigation and metadata", async () => {
 
   const privacy = await readFile(new URL("privacy.html", output), "utf8");
   assert.match(privacy, /<h1>Política de privacidad y cookies<\/h1>/);
+});
+
+test("the deployed page only has an external executable script and defers map requests", async () => {
+  assert.doesNotMatch(home, /<script>(?!<\/script>)/i);
+  assert.doesNotMatch(home, /googletagmanager\.com\/ns\.html/i);
+  assert.match(home, /<script src="\/site\.js" defer><\/script>/);
+  assert.equal([...home.matchAll(/<iframe [^>]*data-map-src=/g)].length, 2);
+  assert.doesNotMatch(home, /<iframe [^>]*\ssrc=/);
+  assert.ok((await stat(new URL("site.js", output))).size > 0);
 });

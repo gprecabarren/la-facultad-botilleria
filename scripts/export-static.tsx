@@ -4,63 +4,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import Home from "../app/page";
 
 const page = renderToStaticMarkup(<Home />);
-const gtmId = "GTM-MLF7L6K8";
 const title = "La Facultad (Bodegón) | Botillería 24 horas en Concepción";
 const description = "Botillería y minimarket en Concepción. Freire 1298 abre 24 horas y también estamos en Orompello 616. Pide cervezas, vinos y destilados por delivery.";
-
-const consentBootstrap = `window.dataLayer = window.dataLayer || [];
-function gtag(){window.dataLayer.push(arguments);}
-gtag('consent', 'default', {
-  ad_storage: 'denied',
-  ad_user_data: 'denied',
-  ad_personalization: 'denied',
-  analytics_storage: 'denied',
-  functionality_storage: 'granted',
-  security_storage: 'granted',
-  wait_for_update: 500
-});
-window.lafacultadTrack = function(eventName, params) {
-  var payload = Object.assign({ event: eventName }, params || {});
-  window.dataLayer.push(payload);
-  gtag('event', eventName, params || {});
-};`;
-
-const cookieScript = `(function () {
-  var storageKey = 'lafacultad_cookie_consent';
-  var banner = document.getElementById('cookie-banner');
-  function setConsent(status) {
-    var granted = status === 'accepted';
-    gtag('consent', 'update', {
-      analytics_storage: granted ? 'granted' : 'denied',
-      ad_storage: 'denied',
-      ad_user_data: 'denied',
-      ad_personalization: 'denied'
-    });
-    localStorage.setItem(storageKey, status);
-    window.dataLayer.push({ event: 'cookie_consent_update', consent_status: status });
-    if (banner) banner.hidden = true;
-  }
-  var saved = localStorage.getItem(storageKey);
-  if (saved) setConsent(saved);
-  if (banner && !saved) banner.hidden = false;
-  document.querySelectorAll('[data-cookie-consent]').forEach(function (button) {
-    button.addEventListener('click', function () { setConsent(button.dataset.cookieConsent); });
-  });
-  document.querySelectorAll('[data-open-cookie-settings]').forEach(function (button) {
-    button.addEventListener('click', function () {
-      localStorage.removeItem(storageKey);
-      if (banner) banner.hidden = false;
-    });
-  });
-  document.addEventListener('click', function (event) {
-    var link = event.target.closest('[data-contact]');
-    if (!link || !link.dataset.contact) return;
-    window.lafacultadTrack('click_' + link.dataset.contact, {
-      contact_method: link.dataset.contact,
-      link_url: link.href
-    });
-  });
-}());`;
 
 const document = `<!doctype html>
 <html lang="es-CL">
@@ -88,8 +33,7 @@ const document = `<!doctype html>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&family=Roboto+Slab:wght@700;800;900&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/app/globals.css" />
-    <script>${consentBootstrap}</script>
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');</script>
+    <script src="/site.js" defer></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_CL" />
@@ -113,7 +57,6 @@ const document = `<!doctype html>
     <title>${title}</title>
   </head>
   <body>
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${gtmId}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     ${page}
     <aside id="cookie-banner" class="cookie-banner" role="dialog" aria-label="Preferencias de cookies" aria-live="polite" hidden>
       <p><strong>Cookies de analítica</strong> Usamos Google Analytics solo si las aceptas para entender el uso del sitio y mejorar la atención. <a href="/privacy.html">Ver política</a></p>
@@ -122,7 +65,6 @@ const document = `<!doctype html>
         <button type="button" class="cookie-accept" data-cookie-consent="accepted">Aceptar analítica</button>
       </div>
     </aside>
-    <script>${cookieScript}</script>
   </body>
 </html>`;
 

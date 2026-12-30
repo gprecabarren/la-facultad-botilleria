@@ -742,11 +742,6 @@ p {
   font-weight: 700;
 }
 
-a.store-card__hours {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
 .store-card h3 {
   margin: 0 0 5px;
   font-family: "Roboto Slab", Georgia, serif;
